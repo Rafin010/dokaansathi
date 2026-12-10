@@ -90,7 +90,7 @@ export const JudgeHubBar: React.FC = () => {
 
         {/* Persistent Judge Hub Navigation linking all 13 public routes */}
         <nav aria-label="Judge Hub" className="mt-2 border-t border-[#17251E]/10 pt-2">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0">
             <span className="shrink-0 rounded-lg bg-[#17251E] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
               {t(lang, 'judgeHub')}
             </span>
@@ -102,7 +102,7 @@ export const JudgeHubBar: React.FC = () => {
                   to={route.path}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'shrink-0 rounded-xl px-2.5 py-1.5 text-xs font-semibold ds-transition',
+                    'shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold ds-transition',
                     active
                       ? 'bg-[#006A4E] text-white shadow-sm'
                       : 'bg-white/55 text-[#17251E] hover:bg-white/90 border border-white/60'

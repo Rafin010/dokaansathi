@@ -8,11 +8,17 @@ import { bilingual } from '../lib/i18n';
 
 export const DemoUserPage: React.FC = () => {
   const navigate = useNavigate();
-  const { lang, enterDemoRole } = useApp();
+  const { lang, user, enterDemoRole } = useApp();
   const [entering, setEntering] = useState(false);
 
   const launch = async (persona: 'user' | 'staff') => {
     setEntering(true);
+    const desiredRole = persona === 'staff' ? 'staff' : 'owner';
+    if (user?.is_demo && user.role === desiredRole) {
+      setEntering(false);
+      navigate('/app?tab=inbox&demo=loop');
+      return;
+    }
     const u = await enterDemoRole(persona);
     setEntering(false);
     if (u) {
@@ -21,9 +27,10 @@ export const DemoUserPage: React.FC = () => {
   };
 
   useEffect(() => {
-    // Pre-issue Ruma's demo session automatically on one-click visit so /demo-user works effortlessly
-    void enterDemoRole('user');
-  }, [enterDemoRole]);
+    if (!user) {
+      void enterDemoRole('user');
+    }
+  }, [enterDemoRole, user]);
 
   return (
     <PageLayout title="Demo Seller Entry — Ruma's Collection">

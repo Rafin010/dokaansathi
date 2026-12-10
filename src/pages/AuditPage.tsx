@@ -124,32 +124,32 @@ export const AuditPage: React.FC = () => {
           <GlassCard><SkeletonBlock className="h-32" /></GlassCard>
         ) : (
           <GlassCard className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full table-auto text-left text-xs">
               <thead>
                 <tr className="border-b border-[#17251E]/10 text-[#5B6B62]">
-                  <th className="py-2 pr-3">Source</th>
-                  <th className="py-2 pr-3">Action</th>
-                  <th className="py-2 pr-3">Actor (Role)</th>
-                  <th className="py-2 pr-3">Entity</th>
-                  <th className="py-2 pr-3">Details</th>
-                  <th className="py-2">Timestamp</th>
+                  <th className="py-2 pr-2">Source</th>
+                  <th className="py-2 pr-2">Action</th>
+                  <th className="py-2 pr-2">Actor</th>
+                  <th className="py-2 pr-2">Entity</th>
+                  <th className="py-2 pr-2">Details</th>
+                  <th className="py-2">Time</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.map((ev) => (
-                  <tr key={ev.id} className="border-b border-[#17251E]/5">
-                    <td className="py-2 pr-3">
+                  <tr key={ev.id} className="border-b border-[#17251E]/5 align-top">
+                    <td className="py-2 pr-2 whitespace-nowrap">
                       <GlassBadge tone={ev.source === 'SEEDED' ? 'neutral' : ev.source === 'DEMO' ? 'amber' : 'green'}>
                         {ev.source}
                       </GlassBadge>
                     </td>
-                    <td className="py-2 pr-3 font-mono font-bold text-[#17251E]">{ev.action}</td>
-                    <td className="py-2 pr-3">{ev.actor} ({ev.actor_role})</td>
-                    <td className="py-2 pr-3 font-mono">{ev.entity}</td>
-                    <td className="py-2 pr-3 font-mono text-[11px] text-[#5B6B62] max-w-xs truncate">
+                    <td className="py-2 pr-2 font-mono font-bold text-[#17251E] break-all">{ev.action}</td>
+                    <td className="py-2 pr-2 whitespace-nowrap">{ev.actor} ({ev.actor_role})</td>
+                    <td className="py-2 pr-2 font-mono whitespace-nowrap">{ev.entity}</td>
+                    <td className="py-2 pr-2 font-mono text-[11px] text-[#5B6B62] max-w-[180px] truncate">
                       {ev.after ? JSON.stringify(ev.after) : '—'}
                     </td>
-                    <td className="py-2 text-[#5B6B62]">{new Date(ev.created_at).toLocaleString()}</td>
+                    <td className="py-2 text-[11px] text-[#5B6B62] whitespace-nowrap">{new Date(ev.created_at).toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>

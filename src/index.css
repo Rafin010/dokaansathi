@@ -77,17 +77,15 @@ body {
 }
 
 .ds-fade-rise {
-  animation: dsFadeRise 260ms ease forwards;
+  animation: dsFadeRise 150ms ease;
 }
 
 @keyframes dsFadeRise {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    opacity: 0.94;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 

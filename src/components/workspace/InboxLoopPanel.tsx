@@ -126,8 +126,10 @@ export const InboxLoopPanel: React.FC<Props> = ({ state, onRefresh }) => {
       setEditZone(p.proposal.buyer.zone);
       setIdempotencyKey(`order-${latestBuyerMsg.id}-${Date.now()}`);
       announce('Draft order proposal extracted');
-      await onRefresh();
-    } finally {
+      setBusy(false);
+      void onRefresh();
+    } catch {
+      setErrorMsg(bilingual(lang, 'গেটওয়ে সংযোগে সমস্যা হয়েছে।', 'Gateway request failed.'));
       setBusy(false);
     }
   };
@@ -203,8 +205,10 @@ export const InboxLoopPanel: React.FC<Props> = ({ state, onRefresh }) => {
               `Order ${data.order.order_code} confirmed, stock decremented, payment opened, and SANDBOX confirmation recorded!`
             )
       );
-      await onRefresh();
-    } finally {
+      setBusy(false);
+      void onRefresh();
+    } catch {
+      setErrorMsg(bilingual(lang, 'অর্ডার অনুমোদন ব্যর্থ হয়েছে।', 'Order approval failed.'));
       setBusy(false);
     }
   };
@@ -502,7 +506,9 @@ export const InboxLoopPanel: React.FC<Props> = ({ state, onRefresh }) => {
                     onClick={handleExtractOrder}
                   >
                     <Bot className="h-4 w-4" />
-                    {t(lang, 'parseOrderBtn')}
+                    {busy
+                      ? bilingual(lang, 'খসড়া তৈরি হচ্ছে...', 'Extracting...')
+                      : t(lang, 'parseOrderBtn')}
                   </GlassButton>
                 )}
               </div>

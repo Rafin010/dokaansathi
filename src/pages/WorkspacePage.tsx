@@ -58,11 +58,11 @@ export const WorkspacePage: React.FC = () => {
       setState(data);
       setError('');
     } catch {
-      setError(bilingual(lang, 'ডেটা লোড করতে সমস্যা হয়েছে।', 'Could not load workspace data.'));
+      setError('Could not load workspace data.');
     } finally {
       setLoading(false);
     }
-  }, [lang]);
+  }, []);
 
   useEffect(() => {
     void loadState();
@@ -87,8 +87,39 @@ export const WorkspacePage: React.FC = () => {
 
   const isMoreTab = ['content', 'customers', 'payments', 'delivery', 'insights', 'care'].includes(tab);
 
+  const mobileNav = (
+    <nav
+      aria-label="Mobile Workspace Navigation"
+      className="fixed bottom-2 left-2 right-2 z-50 md:hidden glass-surface-strong px-2 py-1.5"
+    >
+      <div className="grid grid-cols-4 gap-1">
+        {[
+          { id: 'inbox' as const, label: t(lang, 'navInbox'), icon: <Inbox className="h-4 w-4" /> },
+          { id: 'orders' as const, label: t(lang, 'navOrders'), icon: <ShoppingBag className="h-4 w-4" /> },
+          { id: 'products' as const, label: t(lang, 'navProducts'), icon: <Package className="h-4 w-4" /> },
+          { id: 'content' as const, label: t(lang, 'navMore'), icon: <LayoutGrid className="h-4 w-4" /> },
+        ].map((b) => {
+          const active = b.id === 'content' ? isMoreTab : tab === b.id;
+          return (
+            <button
+              key={b.id}
+              type="button"
+              onClick={() => selectTab(b.id)}
+              className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-bold ds-transition ${
+                active ? 'bg-[#006A4E] text-white' : 'text-[#17251E]'
+              }`}
+            >
+              {b.icon}
+              <span>{b.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+
   return (
-    <PageLayout title={state?.shop?.name || "Ruma's Collection Workspace"} hideFooter>
+    <PageLayout title={state?.shop?.name || "Ruma's Collection Workspace"} hideFooter bottomSlot={mobileNav}>
       <div className="space-y-4 pb-24 md:pb-6">
         {/* Top Shop Status & Persona Controls */}
         <GlassCard strong className="flex flex-wrap items-center justify-between gap-3 p-4">
@@ -192,36 +223,6 @@ export const WorkspacePage: React.FC = () => {
           </>
         )}
       </div>
-
-      {/* Mobile-first Bottom Navigation (Inbox, Orders, Products, More) */}
-      <nav
-        aria-label="Mobile Workspace Navigation"
-        className="fixed bottom-2 left-2 right-2 z-40 md:hidden glass-surface-strong px-2 py-1.5"
-      >
-        <div className="grid grid-cols-4 gap-1">
-          {[
-            { id: 'inbox' as const, label: t(lang, 'navInbox'), icon: <Inbox className="h-4 w-4" /> },
-            { id: 'orders' as const, label: t(lang, 'navOrders'), icon: <ShoppingBag className="h-4 w-4" /> },
-            { id: 'products' as const, label: t(lang, 'navProducts'), icon: <Package className="h-4 w-4" /> },
-            { id: 'content' as const, label: t(lang, 'navMore'), icon: <LayoutGrid className="h-4 w-4" /> },
-          ].map((b) => {
-            const active = b.id === 'content' ? isMoreTab : tab === b.id;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => selectTab(b.id)}
-                className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-bold ds-transition ${
-                  active ? 'bg-[#006A4E] text-white' : 'text-[#17251E]'
-                }`}
-              >
-                {b.icon}
-                <span>{b.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
 
       <AuthDialog open={authOpen} onClose={() => setAuthOpen(false)} />
     </PageLayout>
