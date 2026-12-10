@@ -171,6 +171,18 @@ export const DocsPage: React.FC = () => (
           </tbody>
         </table>
       </GlassCard>
+
+      {/* Delivery Notes (Phase 5) */}
+      <GlassCard className="space-y-2 text-xs">
+        <h2 className="text-base font-extrabold text-[#17251E]">Alpha v1.0 Delivery Notes</h2>
+        <ul className="list-disc space-y-1 pl-4 text-[#5B6B62]">
+          <li><strong>Live Production URL:</strong> <a href="https://dokaansathi.vercel.app" className="text-[#006A4E] underline">https://dokaansathi.vercel.app</a> (all 13 routes directly accessible with no login wall).</li>
+          <li><strong>Synced GitHub Repository:</strong> <a href="https://github.com/Rafin010/dokaansathi" className="text-[#006A4E] underline">https://github.com/Rafin010/dokaansathi</a>.</li>
+          <li><strong>Database & RLS:</strong> Neon PostgreSQL 17 (<code className="font-mono">aws-ap-southeast-1</code>), 19 tenant-scoped tables, least-privilege <code className="font-mono">ds_rls_user</code> (<code className="font-mono">NOBYPASSRLS</code>) + <code className="font-mono">FORCE ROW LEVEL SECURITY</code>.</li>
+          <li><strong>Platform Adaptation:</strong> Built with React, TypeScript, Vite, Tailwind CSS, Radix/shadcn-style Glassmorphism UI, and Vercel Serverless Functions (<code className="font-mono">api/*</code>) in place of Lovable Cloud (unavailable in local CLI environment).</li>
+          <li><strong>What Remains Simulated or Planned:</strong> Meta/Facebook, WhatsApp, bKash, Pathao/RedX/Steadfast operate via labelled SANDBOX adapters; AI Gateway runs in labelled <code className="font-mono">Rule-based fallback - not AI-generated</code> mode unless an external LLM key is provided; live webhooks and paid multi-page billing remain Planned.</li>
+        </ul>
+      </GlassCard>
     </div>
   </PageLayout>
 );

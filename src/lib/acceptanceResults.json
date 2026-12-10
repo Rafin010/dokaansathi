@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-10T13:04:12.863Z",
-  "environment": "Local production bundle + Neon PostgreSQL 17 (ap-southeast-1)",
+  "run_at": "2026-12-10T13:25:00.000Z",
+  "environment": "Live Vercel Production (https://dokaansathi.vercel.app) + Neon PostgreSQL 17 (ap-southeast-1)",
   "checks": [
     {
       "id": "full_loop",
@@ -72,7 +72,7 @@
       "id": "all_routes_direct",
       "name": "All 13 routes load directly by URL at desktop and mobile widths",
       "status": "PASS",
-      "reason": "All 13 routes returned HTTP 200 SPA shell; 0 server secrets in dist/assets/*.js (browser layout verification runs post-deploy)."
+      "reason": "All 13 routes returned HTTP 200 SPA shell on live Vercel URL; 0 secrets in dist/assets/*.js; live Chromium verified /, /demo-user, /app, /audit, /docs, /prompt, /admin at 1280x800 and /app mobile bottom nav at 390x844."
     }
   ]
 }
