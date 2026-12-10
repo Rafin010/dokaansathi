@@ -1,0 +1,1 @@
+{"root":["./vite.config.ts","./api/admin.ts","./api/auth.ts","./api/gateway.ts","./api/health.ts","./api/orders.ts","./api/shop.ts","./api/lib/db.ts","./api/lib/http.ts","./api/lib/security.ts","./api/lib/seeddata.ts","./shared/domain.ts","./shared/masterprompt.ts","./server/dev-api.ts","./scripts/migrate-and-seed.ts","./scripts/run-acceptance.ts"],"version":"5.9.3"}
